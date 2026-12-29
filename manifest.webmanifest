@@ -1,0 +1,10 @@
+{
+  "name": "Travianer – Dein Dorf",
+  "short_name": "Travianer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#d9c49a",
+  "theme_color": "#344c37",
+  "orientation": "portrait",
+  "icons": []
+}

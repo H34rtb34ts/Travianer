@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#344c37">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Travianer – Dein Dorf</title>
+<style>
+:root{--ink:#33291f;--wood:#76502f;--cream:#f3e7c9;--line:#b99a69;--green:#466a42}
+*{box-sizing:border-box}body{margin:0;background:#283b2d;color:var(--ink);font-family:Georgia,serif;overscroll-behavior:none}
+#app{max-width:760px;margin:auto;min-height:100dvh;background:#d9c49a;display:flex;flex-direction:column;box-shadow:0 0 25px #0008}
+header{background:linear-gradient(#6f5032,#4a3424);color:#f9e9c4;padding:9px 12px;border-bottom:3px solid #2e2118}
+.brand{font-size:21px;font-weight:bold;letter-spacing:2px;text-shadow:1px 2px #24170e}.sub{font-size:11px;color:#e3cda4}
+.resources{display:flex;justify-content:space-around;gap:4px;margin-top:8px;font: bold 12px Arial}
+.res{background:#ead8ae;color:#35291d;border:1px solid #a68a5c;border-radius:5px;padding:5px 7px;min-width:0;flex:1;text-align:center;box-shadow:inset 0 1px #fff8}
+#viewport{position:relative;margin:0;background:#9fc4d0;overflow:hidden;height:min(63vh,510px);min-height:340px;border-bottom:4px solid #62452b;touch-action:manipulation}
+canvas{width:100%;height:100%;display:block;image-rendering:auto}
+#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+.hudbox{background:#f1dfb8eF;border:2px solid #86613c;border-radius:5px;padding:5px 8px;font:12px Arial;color:#382819;box-shadow:1px 2px 3px #0005}
+#hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:95%;overflow:hidden;text-overflow:ellipsis}
+#controls{display:flex;justify-content:center;gap:7px;padding:8px;background:#b28a58;border-bottom:2px solid #76502f}
+#controls button,.tabs button,.action{border:2px solid #76502f;border-radius:5px;background:linear-gradient(#f7e9c8,#d9bd87);color:#382719;font-weight:bold;padding:9px 12px;box-shadow:inset 0 1px #fff8}
+#controls button{font: bold 18px Arial;min-width:48px}
+.tabs{display:flex;background:#59402b;padding:5px;gap:4px}
+.tabs button{flex:1;padding:9px 2px;font: bold 11px Arial}
+.tabs button.active{background:#fff0c8;border-color:#fff1c8}
+#panel{background:#e8d5aa;padding:12px;min-height:170px;border-top:3px solid #a77c49}
+h2{font-size:18px;margin:0 0 8px;color:#51351f}p{margin:5px 0;font-size:13px;line-height:1.35}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #c3a778}
+.action{padding:7px 10px;font: bold 12px Arial;white-space:nowrap}
+.small{font:11px Arial;color:#755e42}.npc{font-weight:bold}
+#dialog{background:#f8edcf;border:2px solid #987248;border-radius:5px;padding:10px;margin-top:8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#35271c;color:#fff0c8;padding:10px 15px;border-radius:8px;display:none;font:13px Arial;z-index:10;max-width:90%}
+.hidden{display:none!important}
+footer{padding:7px;text-align:center;background:#4b3525;color:#e8d4a9;font:10px Arial}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand">TRAVIANER</div><div class="sub">Ein neues Leben im Dorf</div>
+ <div class="resources">
+  <div class="res">🪵 <span id="wood">20</span></div><div class="res">🪨 <span id="stone">10</span></div><div class="res">🌾 <span id="food">10</span></div><div class="res">🪙 <span id="coins">50</span></div>
+ </div>
+</header>
+<div id="viewport">
+ <canvas id="world"></canvas>
+ <div id="hud"><div class="hudbox" id="level">Level 1 · Anfänger</div><div class="hudbox" id="place">Dorfplatz</div></div>
+ <div class="hudbox" id="hint">Tippe auf einen Ort oder bewege dich mit den Pfeilen.</div>
+</div>
+<div id="controls">
+ <button data-move="up">▲</button>
+ <button data-move="left">◀</button>
+ <button data-move="down">▼</button>
+ <button data-move="right">▶</button>
+</div>
+<nav class="tabs">
+ <button class="active" data-tab="worldtab">Welt</button><button data-tab="char">Charakter</button><button data-tab="bag">Inventar</button><button data-tab="tasks">Aufgaben</button>
+</nav>
+<main id="panel"></main>
+<footer>Privates Travianer-inspiriertes Spiel · Ohne Echtgeld und Premiumwährung</footer>
+</div>
+<div id="toast"></div>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script><script src="game.js"></script>
+</body></html>
